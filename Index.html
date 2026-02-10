@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You, My Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            font-size: 16px;
+            height: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #8b0000 0%, #b30000 50%, #ff4d4d 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Responsive font sizes */
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+            .container { padding: 20px 15px; }
+        }
+
+        @media (max-width: 360px) {
+            html { font-size: 13px; }
+        }
+
+        .rose-decoration {
+            position: absolute;
+            opacity: 0.25;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .rose-1 {
+            top: 10px;
+            left: 10px;
+            font-size: 40px;
+            color: #ffccd5;
+            transform: rotate(-15deg);
+        }
+
+        .rose-2 {
+            bottom: 10px;
+            right: 10px;
+            font-size: 45px;
+            color: #ffccd5;
+            transform: rotate(20deg);
+        }
+
+        .rose-3, .rose-4 {
+            display: none; /* Hide extra roses on mobile */
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            color: #fff;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 2.2rem; }
+        }
+
+        .heart {
+            color: #ffccd5;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            color: #ffe6e6;
+            font-weight: 300;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .subtitle { font-size: 1.2rem; }
+        }
+
+        .code-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .code-label {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffe6e6;
+            font-weight: 500;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        #codeInput {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            text-align: center;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            outline: none;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #codeInput::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            font-size: 1rem;
+            font-weight: normal;
+        }
+
+        #codeInput:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffccd5;
+            box-shadow: 0 0 15px rgba(255, 204, 213, 0.4);
+        }
+
+        /* Remove iOS input styling */
+        input {
+            border-radius: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto 0;
+            padding: 16px 30px;
+            font-size: 1.1rem;
+            background: linear-gradient(to right, #ff3366, #ff4d4d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(255, 51, 102, 0.4);
+            display: block;
+            touch-action: manipulation;
+        }
+
+        .submit-btn:hover, .submit-btn:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 51, 102, 0.6);
+            background: linear-gradient(to right, #ff4d4d, #ff3366);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            opacity: 0;
+            transition: all 0.4s;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .error {
+            background: rgba(255, 50, 50, 0.2);
+            border: 1.5px solid rgba(255, 100, 100, 0.5);
+            color: #ffcccc;
+            opacity: 1;
+        }
+
+        .success {
+            background: rgba(50, 255, 50, 0.15);
+            border: 1.5px solid rgba(100, 255, 100, 0.5);
+            color: #ccffcc;
+            opacity: 1;
+        }
+
+        .prize-container {
+            display: none;
+            animation: fadeIn 0.8s forwards;
+            padding: 10px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .congrats-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+            line-height: 1.3;
+        }
+
+        @media (min-width: 768px) {
+            .congrats-title { font-size: 2.2rem; }
+        }
+
+        .name-highlight {
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.7);
+        }
+
+        .prize-message {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .prize-message { font-size: 1.3rem; }
+        }
+
+        .url-box {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 20px 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+
+        .url-box:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .url-text {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #ffe6e6;
+            font-weight: 500;
+        }
+
+        .url-link {
+            display: block;
+            padding: 18px 15px;
+            font-size: 1rem;
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+            word-break: break-all;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+            border: none;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 480px) {
+            .url-link { font-size: 1.1rem; }
+        }
+
+        .url-link i {
+            margin-left: 8px;
+            font-size: 0.9rem;
+        }
+
+        .url-link:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.6);
+        }
+
+        .url-hint {
+            font-size: 0.9rem;
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        .hearts-falling {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .heart-fall {
+            position: absolute;
+            top: -30px;
+            color: #ffccd5;
+            font-size: 18px;
+            opacity: 0.6;
+            animation: fall linear forwards;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            padding: 0 10px;
+        }
+
+        /* Keyboard avoidance for iOS */
+        @supports (-webkit-touch-callout: none) {
+            .container {
+                padding-bottom: env(safe-area-inset-bottom, 20px);
+            }
+        }
+
+        /* Better button feedback */
+        button, .url-box {
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        /* Prevent text selection on buttons */
+        button {
+            user-select: none;
+        }
+
+        /* Loading optimization */
+        .container {
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-falling" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="rose-decoration rose-1">🌹</div>
+        <div class="rose-decoration rose-2">🌹</div>
+        
+        <div class="content" id="content">
+            <h1>For You <span class="heart">❤️</span> Ayshammey</h1>
+            <p class="subtitle">You've solved all the riddles. One final step to claim your prize...</p>
+            
+            <div class="code-container">
+                <div class="code-label">Please Insert the Code Below</div>
+                <div class="input-container">
+                    <input type="text" id="codeInput" placeholder="Enter 6-character code" maxlength="6" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+                </div>
+                <button class="submit-btn" id="submitBtn">
+                    <i class="fas fa-lock"></i> Submit Code
+                </button>
+                <div class="message" id="message"></div>
+            </div>
+            
+            <div class="prize-container" id="prizeContainer">
+                <h2 class="congrats-title">Congratulations! 🎉</h2>
+                <p class="prize-message">You have solved all the riddles perfectly. <br>Here is your prize, <span class="name-highlight">Ayshammey</span>!</p>
+                
+                <div class="url-box" id="urlBox">
+                    <p class="url-text">Visit your special website:</p>
+                    <a href="https://asifnaush10-bit.github.io/Shummabeevi/" class="url-link" target="_blank" rel="noopener" id="prizeLink">
+                        https://asifnaush10-bit.github.io/Shummabeevi/
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <p class="url-hint">Tap anywhere on this box to open</p>
+                </div>
+                
+                <p class="footer-note">Made with ❤️ for the most amazing person</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Prevent zoom on double-tap
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        // Prevent context menu on long press
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const codeInput = document.getElementById('codeInput');
+            const submitBtn = document.getElementById('submitBtn');
+            const message = document.getElementById('message');
+            const prizeContainer = document.getElementById('prizeContainer');
+            const codeContainer = document.querySelector('.code-container');
+            const urlBox = document.getElementById('urlBox');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const prizeLink = document.getElementById('prizeLink');
+            
+            const CORRECT_CODE = "AN1518";
+            let isAnimating = false;
+            
+            // Mobile-optimized touch feedback
+            submitBtn.addEventListener('touchstart', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 2px 8px rgba(255, 51, 102, 0.6)';
+            });
+            
+            submitBtn.addEventListener('touchend', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '';
+            });
+            
+            // Create falling hearts (optimized for mobile)
+            function createHearts(count) {
+                const heartCount = Math.min(count, 15); // Limit for mobile performance
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        if (!heartsContainer) return;
+                        
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart-fall');
+                        heart.innerHTML = '❤️';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.animationDuration = (Math.random() * 2 + 3) + 's'; // Faster on mobile
+                        heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(() => {
+                            if (heart.parentNode) {
+                                heart.remove();
+                            }
+                        }, 5000);
+                    }, i * 150);
+                }
+            }
+            
+            // Optimized confetti for mobile
+            function triggerConfetti() {
+                if (typeof confetti !== 'function') return;
+                
+                // Reduced particle count for mobile
+                confetti({
+                    particleCount: 80,
+                    spread: 50,
+                    origin: { y: 0.6 }
+                });
+                
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 60,
+                        angle: 60,
+                        spread: 40,
+                        origin: { x: 0 }
+                    });
+                }, 200);
+                
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 60,
+                        angle: 120,
+                        spread: 40,
+                        origin: { x: 1 }
+                    });
+                }, 400);
+            }
+            
+            // Show success with mobile optimizations
+            function showSuccess() {
+                if (isAnimating) return;
+                isAnimating = true;
+                
+                // Vibrate if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+                
+                // Hide code container with animation
+                codeContainer.style.opacity = '0';
+                codeContainer.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    codeContainer.style.display = 'none';
+                    
+                    // Show prize container
+                    prizeContainer.style.display = 'block';
+                    
+                    // Trigger celebrations
+                    triggerConfetti();
+                    createHearts(20);
+                    
+                    // Scroll to prize
+                    setTimeout(() => {
+                        prizeContainer.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 300);
+                    
+                    isAnimating = false;
+                }, 300);
+            }
+            
+            // Show error with mobile feedback
+            function showError() {
+                if (isAnimating) return;
+                
+                // Vibrate for error
+                if (navigator.vibrate) {
+                    navigator.vibrate(200);
+                }
+                
+                message.textContent = "❌ Invalid code. Please try again.";
+                message.className = "message error";
+                
+                // Shake animation
+                codeInput.style.transform = 'translateX(0)';
+                void codeInput.offsetWidth; // Trigger reflow
+                codeInput.style.transform = 'translateX(-5px)';
+                
+                setTimeout(() => {
+                    codeInput.style.transform = 'translateX(5px)';
+                    setTimeout(() => {
+                        codeInput.style.transform = 'translateX(-5px)';
+                        setTimeout(() => {
+                            codeInput.style.transform = 'translateX(5px)';
+                            setTimeout(() => {
+                                codeInput.style.transform = 'translateX(0)';
+                                codeInput.value = '';
+                                codeInput.focus();
+                                message.className = "message";
+                            }, 50);
+                        }, 50);
+                    }, 50);
+                }, 50);
+            }
+            
+            // Submit handler
+            submitBtn.addEventListener('click', function() {
+                const enteredCode = codeInput.value.trim().toUpperCase();
+                
+                if (enteredCode === CORRECT_CODE) {
+                    showSuccess();
+                } else if (enteredCode.length === 6) {
+                    showError();
+                } else {
+                    message.textContent = "Please enter a 6-character code";
+                    message.className = "message error";
+                    setTimeout(() => {
+                        message.className = "message";
+                    }, 2000);
+                }
+            });
+            
+            // Enter key to submit
+            codeInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+            
+            // Make URL box clickable
+            urlBox.addEventListener('click', function(e) {
+                if (e.target !== prizeLink) {
+                    window.open(prizeLink.href, '_blank', 'noopener,noreferrer');
+                }
+            });
+            
+            // Initialize with a few hearts
+            setTimeout(() => {
+                createHearts(3);
+            }, 500);
+            
+            // Focus input (with delay for mobile)
+            setTimeout(() => {
+                codeInput.focus();
+            }, 300);
+            
+            // Handle virtual keyboard appearance
+            window.addEventListener('resize', function() {
+                if (document.activeElement === codeInput) {
+                    setTimeout(() => {
+                        codeContainer.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
